@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Enums
 {
-    enum Role
+    public enum Role
     {
         ADMIN,
         GONDOZO,

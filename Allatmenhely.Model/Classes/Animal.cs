@@ -15,7 +15,7 @@ namespace Allatmenhely.Model.Classes
         private AnimalGender gender;
         private DateTime arrivalDate;
         private AnimalStatus status;
-        private DateTime adoptionDate;
+        private DateTime? adoptionDate;
         private List<HealthRecord> healthRecords;
 
         public Animal(int id, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime adoptionDate, List<HealthRecord> healthRecords)
@@ -46,6 +46,61 @@ namespace Allatmenhely.Model.Classes
         public string toString()
         {
             return $"ID: {id}, Name: {name}, Type: {Animaltype}, Breed: {breed}, Age: {age}, Gender: {gender}, Arrival Date: {arrivalDate.ToShortDateString()}, Status: {status}, Adoption Date: {(adoptionDate == DateTime.MinValue ? "N/A" : adoptionDate.ToShortDateString())}, Health Records: {healthRecords.Count}";
+        }
+
+        public void Rename(Role, currentRole, string newName)
+        {
+            if (currentRole != Role.GONDOZO)
+            {
+                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
+            }
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                throw new ArgumentException("LAbel can not be empty.");
+            }
+            name = newName;
+        }
+
+        public void SetBreed(string newBreed)
+        {
+            if (currentRole != Role.GONDOZO)
+            {
+                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
+            }
+            if (string.IsNullOrWhiteSpace(newBreed))
+            {
+                throw new ArgumentException("LAbel can not be empty.");
+            }
+            breed = newBreed;
+        }
+
+        public void SetAge(int newAge)
+        {
+            if (currentRole != Role.GONDOZO)
+            {
+                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
+            }
+            if (newAge < 0)
+            {
+                throw new ArgumentException("Age must be greather than 0!");
+            }
+            else if (newAge > 25)
+            {
+                throw new ArgumentException("Age must be less than 25!");
+            }
+            else
+            {
+                age = newAge;
+            }
+        }
+
+        public void ChangeStatus(AnimalStatus newStatus)
+        {
+            if (currentRole != Role.GONDOZO)
+            {
+                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
+            }
+            status = newStatus;
         }
     }
 }
