@@ -27,6 +27,6 @@ namespace Allatmenhely.Model.Classes
         public string toString()
         {
             return $"ID: {id}, Date: {date.ToShortDateString()}, Type: {type}, Performed By: {performedBy}";
-        }   
+        }
     }
 }
