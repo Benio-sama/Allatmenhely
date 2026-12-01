@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Classes
 {
-    internal class Animal
+    public class Animal
     {
         private int id;
         private string name;
@@ -38,7 +38,7 @@ namespace Allatmenhely.Model.Classes
         public int Age { get => age; set => age = value; }
         public DateTime ArrivalDate { get => arrivalDate; set => arrivalDate = value; }
         public DateTime AdoptionDate { get => adoptionDate; set => adoptionDate = value; }
-        internal AnimalType Animaltype { get => animaltype; set => animaltype = value; }
+        public AnimalType Animaltype { get => animaltype; set => animaltype = value; }
         internal AnimalGender Gender { get => gender; set => gender = value; }
         internal AnimalStatus Status { get => status; set => status = value; }
         public List<HealthRecord> HealthRecords { get => healthRecords; set => healthRecords = value; }
@@ -48,58 +48,39 @@ namespace Allatmenhely.Model.Classes
             return $"ID: {id}, Name: {name}, Type: {Animaltype}, Breed: {breed}, Age: {age}, Gender: {gender}, Arrival Date: {arrivalDate.ToShortDateString()}, Status: {status}, Adoption Date: {(adoptionDate == DateTime.MinValue ? "N/A" : adoptionDate.ToShortDateString())}, Health Records: {healthRecords.Count}";
         }
 
-        public void Rename(Role, currentRole, string newName)
+        private static void RequireCaregiver(Role currentRole)
         {
             if (currentRole != Role.GONDOZO)
-            {
                 throw new InvalidOperationException("To use this, you need to be a Caregiver!");
-            }
+        }
+
+        public void Rename(Role currentRole, string newName)
+        {
+            RequireCaregiver(currentRole);
             if (string.IsNullOrWhiteSpace(newName))
-            {
-                throw new ArgumentException("LAbel can not be empty.");
-            }
+                throw new ArgumentException("Name cannot be empty.");
             name = newName;
         }
 
-        public void SetBreed(string newBreed)
+        public void SetBreed(Role currentRole, string newBreed)
         {
-            if (currentRole != Role.GONDOZO)
-            {
-                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
-            }
+            RequireCaregiver(currentRole);
             if (string.IsNullOrWhiteSpace(newBreed))
-            {
-                throw new ArgumentException("LAbel can not be empty.");
-            }
+                throw new ArgumentException("Breed cannot be empty.");
             breed = newBreed;
         }
 
-        public void SetAge(int newAge)
+        public void SetAge(Role currentRole, int newAge)
         {
-            if (currentRole != Role.GONDOZO)
-            {
-                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
-            }
-            if (newAge < 0)
-            {
-                throw new ArgumentException("Age must be greather than 0!");
-            }
-            else if (newAge > 25)
-            {
-                throw new ArgumentException("Age must be less than 25!");
-            }
-            else
-            {
-                age = newAge;
-            }
+            RequireCaregiver(currentRole);
+            if (newAge < 0 || newAge > 25)
+                throw new ArgumentException("Age must be between 0 and 25.");
+            age = newAge;
         }
 
-        public void ChangeStatus(AnimalStatus newStatus)
+        public void ChangeStatus(Role currentRole, AnimalStatus newStatus)
         {
-            if (currentRole != Role.GONDOZO)
-            {
-                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
-            }
+            RequireCaregiver(currentRole);
             status = newStatus;
         }
     }
