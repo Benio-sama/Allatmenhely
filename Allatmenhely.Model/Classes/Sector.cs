@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Classes
 {
-    internal class Sector
+    public class Sector
     {
         private int id;
         private string name;

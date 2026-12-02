@@ -1,29 +1,37 @@
 ﻿using System;
 using Allatmenhely.Model.Classes;
 using Allatmenhely.Model.Enums;
+using System.Collections.Generic;
+using System.Linq;
 namespace Allatmenhely.Logic.Logic
 {
     public class AnimalService
     {
-        private readonly ShelterData data;
+        private readonly ShelterData _data;
 
         public AnimalService(ShelterData data)
         {
-            this.data = data ?? throw new ArgumentNullException(nameof(data));
+            _data = data;
         }
 
         public string GetAllAnimals()
         {
-            if (data.Animals.Count == 0)
+            if (_data.animals.Count == 0)
             {
-                return "No animals found.";
+                throw new InvalidOperationException("No animals found in the shelter.");
+                return "";
             }
-            return string.Join(Environment.NewLine, data.Animals.Select(a => a.ToString()));
+            return string.Join(Environment.NewLine, _data.animals.Select(a => a.ToString()));
+        }
+
+        public string GetAnimalById(int id)
+        {
+            return _data.animals.FirstOrDefault(a => a.Id == id)?.ToString() ?? $"Animal with ID {id} not found.";
         }
 
         public Animal FindAnimalById(int id)
         {
-            Animal animal = data.Animals.FirstOrDefault(a => a.Id == id);
+            Animal animal = _data.animals.FirstOrDefault(a => a.Id == id);
             if (animal == null)
             {
                 throw new KeyNotFoundException($"No animal found with ID {id}.");
@@ -31,29 +39,20 @@ namespace Allatmenhely.Logic.Logic
             return animal;
         }
 
-        public string GetAnimalById(int id)
-        {
-            Animal animal = data.Animals.FirstOrDefault(a => a.Id == id);
-            return animal != null ? animal.ToString() : $"Animal with ID {id} not found.";
-        }
-
         public AnimalType GetAnimalType(int id)
         {
             return FindAnimalById(id).AnimalType;
         }
 
-        public Animal AddAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age,
-                                AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status,
-                                DateTime? adoptionDate, List<HealthRecord> healthRecords)
+        public Animal AddAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
         {
             if (!PersonService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
             }
 
-            var animal = new Animal(data.NextAnimalId(), name, animalType, breed, age, animalGender,
-                                    arrivalDate, status, adoptionDate, healthRecords);
-            data.AddAnimal(animal);
+            var animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, adoptionDate, healthRecords);
+            _data.AddAnimal(animal);
 
             return animal;
         }
@@ -78,5 +77,4 @@ namespace Allatmenhely.Logic.Logic
             FindAnimalById(id).ChangeStatus(currentRole, newStatus);
         }
     }
-
 }

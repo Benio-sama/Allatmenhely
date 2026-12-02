@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Classes
 {
-    internal class Kennel
+    public class Kennel
     {
         private int id;
         private AnimalType animaltype;
