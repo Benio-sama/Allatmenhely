@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Enums
 {
-    enum AnimalGender
+    public enum AnimalGender
     {
         NOSTENY,
         KAN,

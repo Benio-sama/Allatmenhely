@@ -39,12 +39,11 @@ namespace Allatmenhely.Logic.Logic
             return _data.sectors.FirstOrDefault(s => s.Id == id) ?? throw new InvalidOperationException($"Sector with ID {id} not found");
         }
 
-        public Sector CreateSector(string name, bool isActive, List<Kennel> kennels)
+        public Sector CreateSector(Role currentRole, string name, bool isActive, List<Kennel> kennels)
         {
-            if (!_personService.IsAdmin())
+            if (!_personService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
-                return;
             }
             int id = _data.NextSectorId();
             Sector sector = new Sector(id, name, isActive, kennels);
@@ -52,9 +51,9 @@ namespace Allatmenhely.Logic.Logic
             return sector;
         }
         
-        public void AddKennelToSector(int secId, Kennel kennel, Sector sector)
+        public void AddKennelToSector(int secId, Kennel kennel, Role currentRole, Sector sector)
         {
-            if (!_personService.IsAdmin())
+            if (!_personService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
             }

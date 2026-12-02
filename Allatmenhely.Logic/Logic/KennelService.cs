@@ -23,9 +23,9 @@ namespace Allatmenhely.Logic.Logic
             return _data.kennels.FirstOrDefault(k => k.Id == id) ?? throw new ArgumentException($"Kennel with ID {id} not found");
         }
 
-        public Kennel CreateKennel(AnimalType animalType, int capacity, bool isActive, List<Animal> animals)
+        public Kennel CreateKennel(Role currentRole, AnimalType animalType, int capacity, bool isActive, List<Animal> animals)
         {
-            if (!_personService.IsAdmin())
+            if (!_personService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
             }
@@ -35,9 +35,9 @@ namespace Allatmenhely.Logic.Logic
             return kennel;
         }
 
-        public void AddAnimalToKennel(int id, Animal animal)
+        public void AddAnimalToKennel(Role currentRole, int id, Animal animal)
         {
-            if (!_personService.IsAdmin())
+            if (!_personService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
             }
@@ -49,9 +49,9 @@ namespace Allatmenhely.Logic.Logic
             kennel.Animals.Add(animal);
         }
 
-        public void RemoveAnimalFromKennel(int id, Animal animal)
+        public void RemoveAnimalFromKennel(Role currentRole, int id, Animal animal)
         {
-            if (!_personService.IsAdmin())
+            if (!_personService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
             }

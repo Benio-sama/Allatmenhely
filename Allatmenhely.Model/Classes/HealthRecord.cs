@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Classes
 {
-    internal class HealthRecord
+    public class HealthRecord
     {
         private int id;
         private DateTime date;

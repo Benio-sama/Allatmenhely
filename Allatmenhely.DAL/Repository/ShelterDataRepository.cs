@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.Json;
 using Allatmenhely.Model.Classes;
 
 namespace Allatmenhely.DAL.Repository

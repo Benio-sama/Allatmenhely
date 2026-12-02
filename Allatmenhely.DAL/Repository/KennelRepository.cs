@@ -9,13 +9,13 @@ namespace Allatmenhely.DAL.Repository
         {
             ShelterData data = ShelterDataRepository.LoadShelterDataFromFile();
 
-            if (data == null || data.Kennel == null)
+            if (data == null || data.kennels == null)
             {
                 return new List<Kennel>();
             }
             else
             {
-                return data.Kennel;
+                return data.kennels;
             }
         }
     }

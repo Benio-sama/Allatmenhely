@@ -3,3 +3,7 @@
 **/bin/Release/
 **/bin/Debug/*
 !**/bin/Debug/allatmenhely.json
+Allatmenhely/Allatmenhely.Model/obj
+Allatmenhely/Allatmenhely.Logic/obj
+Allatmenhely/Allatmenhely.Repository/obj
+Allatmenhely/Allatmenhely.DAL/obj
