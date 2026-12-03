@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Principal;
 using System.Text;
+using Allatmenhely.Model.Enums;
 
 namespace Allatmenhely.Model.Classes
 {
@@ -8,6 +10,7 @@ namespace Allatmenhely.Model.Classes
     {
         protected int id;
         protected string name;
+        private Role role;
 
         protected Person(int id, string name)
         {
