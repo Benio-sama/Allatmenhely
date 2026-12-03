@@ -18,7 +18,7 @@ namespace Allatmenhely.Model.Classes
         private DateTime? adoptionDate;
         private List<HealthRecord> healthRecords;
 
-        public Animal(int id, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime adoptionDate, List<HealthRecord> healthRecords)
+        public Animal(int id, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
         {
             this.id = id;
             this.name = name;
@@ -37,7 +37,7 @@ namespace Allatmenhely.Model.Classes
         public string Breed { get => breed; set => breed = value; }
         public int Age { get => age; set => age = value; }
         public DateTime ArrivalDate { get => arrivalDate; set => arrivalDate = value; }
-        public DateTime AdoptionDate { get => adoptionDate; set => adoptionDate = value; }
+        public DateTime? AdoptionDate { get => adoptionDate; set => adoptionDate = value; }
         public AnimalType Animaltype { get => animaltype; set => animaltype = value; }
         internal AnimalGender Gender { get => gender; set => gender = value; }
         internal AnimalStatus Status { get => status; set => status = value; }
@@ -45,7 +45,7 @@ namespace Allatmenhely.Model.Classes
 
         public string toString()
         {
-            return $"ID: {id}, Name: {name}, Type: {Animaltype}, Breed: {breed}, Age: {age}, Gender: {gender}, Arrival Date: {arrivalDate.ToShortDateString()}, Status: {status}, Adoption Date: {(adoptionDate == DateTime.MinValue ? "N/A" : adoptionDate.ToShortDateString())}, Health Records: {healthRecords.Count}";
+            return $"ID: {id}, Name: {name}, Type: {Animaltype}, Breed: {breed}, Age: {age}, Gender: {gender}, Arrival Date: {arrivalDate.ToShortDateString()}, Status: {status}, Adoption Date: {(adoptionDate == DateTime.MinValue ? "N/A" : adoptionDate?.ToShortDateString())}, Health Records: {healthRecords.Count}";
         }
 
         private static void RequireCaregiver(Role currentRole)

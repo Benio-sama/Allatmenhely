@@ -8,10 +8,12 @@ namespace Allatmenhely.Logic.Logic
     public class AnimalService
     {
         private readonly ShelterData _data;
+        private readonly PersonService _personService;
 
-        public AnimalService(ShelterData data)
+        public AnimalService(ShelterData data, PersonService personService)
         {
             _data = data;
+            _personService = personService;
         }
 
         public string GetAllAnimals()
@@ -19,7 +21,6 @@ namespace Allatmenhely.Logic.Logic
             if (_data.animals.Count == 0)
             {
                 throw new InvalidOperationException("No animals found in the shelter.");
-                return "";
             }
             return string.Join(Environment.NewLine, _data.animals.Select(a => a.ToString()));
         }
@@ -41,12 +42,12 @@ namespace Allatmenhely.Logic.Logic
 
         public AnimalType GetAnimalType(int id)
         {
-            return FindAnimalById(id).AnimalType;
+            return FindAnimalById(id).Animaltype;
         }
 
         public Animal AddAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
         {
-            if (!PersonService.IsAdmin(currentRole))
+            if (!_personService.IsAdmin(currentRole))
             {
                 throw new InvalidOperationException("To use this, you need to be an ADMIN!");
             }
