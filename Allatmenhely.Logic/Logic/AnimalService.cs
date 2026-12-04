@@ -36,7 +36,7 @@ namespace Allatmenhely.Logic.Logic
             return FindAnimalById(id).Animaltype;
         }
 
-        public Animal CreateAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
+        public Animal CreateAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, List<HealthRecord> healthRecords)
         {
             RequireCaregiver(currentRole);
             if (string.IsNullOrWhiteSpace(name))
@@ -51,15 +51,11 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new ArgumentException("Arrival date cannot be in the future.");
             }
-            if (adoptionDate.HasValue && adoptionDate.Value < arrivalDate)
-            {
-                throw new ArgumentException("Adoption date cannot be before arrival date.");
-            }
             if (string.IsNullOrWhiteSpace(breed))
             {
                 throw new ArgumentException("Breed cannot be empty.");
             }
-            Animal animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, adoptionDate, healthRecords ?? new List<HealthRecord>());
+            Animal animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, healthRecords);
             _data.AddAnimal(animal);
             return animal;
         }

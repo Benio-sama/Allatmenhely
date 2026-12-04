@@ -73,12 +73,13 @@ namespace Allatmenhely.Logic.Logic
             sector.IsActive = true;
         }
 
-        public List<Sector> GetAllSectors()
+        public List<Sector> GetAllSectors(Role currentRole)
         {
+            RequireAdministrator(currentRole);
             return _data.sectors;
         }
 
-        public void AddKennelToSector(int sectorId, Kennel kennel, Role currentRole)
+        public void AddKennelToSector(Role currentRole, int sectorId, Kennel kennel)
         {
             RequireAdministrator(currentRole);
             Sector sector = FindSectorById(sectorId);
@@ -103,6 +104,7 @@ namespace Allatmenhely.Logic.Logic
                 throw new InvalidOperationException($"Sector with ID {sector.Id} is inactive");
             }
             sector.Kennels.Add(kennel);
+            kennel.SectorId = sector.Id;
         }
 
         private void RequireAdministrator(Role currentRole)

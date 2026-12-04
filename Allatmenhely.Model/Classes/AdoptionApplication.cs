@@ -10,27 +10,27 @@ namespace Allatmenhely.Model.Classes
         private int id;
         private DateTime applicationDate;
         private ApplicationStatus status;
-        private Adopter adopter;
-        private Animal animal;
+        private int adopterId;
+        private int animalId;
 
-        public AdoptionApplication(int id, DateTime applicationDate, ApplicationStatus status, Adopter adopter, Animal animal)
+        public AdoptionApplication(int id, DateTime applicationDate, ApplicationStatus status, int adopterId, int animalId)
         {
             this.id = id;
             this.applicationDate = applicationDate;
             this.status = status;
-            this.adopter = adopter;
-            this.animal = animal;
+            this.adopterId = adopterId;
+            this.animalId = animalId;
         }
 
         public int Id { get => id; set => id = value; }
         public DateTime ApplicationDate { get => applicationDate; set => applicationDate = value; }
         public ApplicationStatus Status { get => status; set => status = value; }
-        public Adopter Adopter { get => adopter; set => adopter = value; }
-        public Animal Animal { get => animal; set => animal = value; }
+        public int AdopterId { get => adopterId; set => adopterId = value; }
+        public int AnimalId { get => animalId; set => animalId = value; }
 
         public string toString()
         {
-            return $"ID: {id}, Application Date: {applicationDate.ToShortDateString()}, Status: {status}, Adopter: {adopter.Name}, Animal: {animal.Name}";
+            return $"ID: {id}, Application Date: {applicationDate.ToShortDateString()}, Status: {status}, Adopter: {adopterId}, Animal: {animalId}";
         }
     }
 }

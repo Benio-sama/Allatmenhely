@@ -19,41 +19,73 @@ namespace Allatmenhely.Model.Classes
 
         public int NextAnimalId()
         {
+            if (animals == null || animals.Count == 0)
+            {
+                return 0;
+            }
             return animals.Select(a => a.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextSectorId()
         {
+            if (sectors == null || sectors.Count == 0)
+            {
+                return 0;
+            }
             return sectors.Select(s => s.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextKennelId()
         {
+            if (kennels == null || kennels.Count == 0)
+            {
+                return 0;
+            }
             return sectors.SelectMany(s => s.Kennels).Select(k => k.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextAdoptionApplicationId()
         {
+            if (adoptionApplications == null || adoptionApplications.Count == 0)
+            {
+                return 0;
+            }
             return adoptionApplications.Select(a => a.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextAdopterId()
         {
+            if (adopters == null || adopters.Count == 0)
+            {
+                return 0;
+            }
             return adopters.Select(a => a.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextHealthRecordId()
         {
+            if (healthRecords == null || healthRecords.Count == 0)
+            {
+                return 0;
+            }
             return healthRecords.Select(hr => hr.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextCaretakerId()
         {
+            if (caretakers == null || caretakers.Count == 0)
+            {
+                return 0;
+            }
             return caretakers.Select(c => c.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextAdminId()
         {
+            if (admins == null || admins.Count == 0)
+            {
+                return 0;
+            }
             return admins.Select(a => a.Id).DefaultIfEmpty(0).Max() + 1;
         }
 

@@ -1,0 +1,218 @@
+{
+    "sectors": [
+        {
+            "id": 0,
+            "name": "Északi szektor",
+            "isActive": true
+        },
+        {
+            "id": 1,
+            "name": "Déli szektor",
+            "isActive": true
+        },
+        {
+            "id": 2,
+            "name": "Macskaház",
+            "isActive": true
+        }
+    ],
+    "kennels": [
+        {
+            "id": 100,
+            "sectorId": 1,
+            "animaltype": "KUTYA",
+            "capacity": 3,
+            "isActive": true
+        },
+        {
+            "id": 101,
+            "sectorId": 1,
+            "animaltype": "KUTYA",
+            "capacity": 2,
+            "isActive": true
+        },
+        {
+            "id": 200,
+            "sectorId": 2,
+            "animaltype": "KUTYA",
+            "capacity": 4,
+            "isActive": true
+        },
+        {
+            "id": 300,
+            "sectorId": 3,
+            "animaltype": "MACSKA",
+            "capacity": 4,
+            "isActive": true
+        },
+        {
+            "id": 301,
+            "sectorId": 3,
+            "animaltype": "MACSKA",
+            "capacity": 3,
+            "isActive": false
+        }
+    ],
+    "caretakers": [
+        {
+            "id": 0,
+            "name": "Kovács Anna"
+        },
+        {
+            "id": 1,
+            "name": "Nagy Péter"
+        },
+        {
+            "id": 2,
+            "name": "Szabó Júlia"
+        }
+    ],
+    "animals": [
+        {
+            "id": 0,
+            "name": "Bodza",
+            "animaltype": "KUTYA",
+            "breed": "keverék",
+            "age": 4,
+            "gender": "NOSTENY",
+            "arrivalDate": "2026-03-12",
+            "status": "OROKBEFOGADHATO",
+            "kennelId": 101
+        },
+        {
+            "id": 1,
+            "name": "Morzsi",
+            "animaltype": "KUTYA",
+            "breed": "labrador keverék",
+            "age": 7,
+            "gender": "KAN",
+            "arrivalDate": "2026-04-02",
+            "status": "KARANTENBAN",
+            "kennelId": 101
+        },
+        {
+            "id": 2,
+            "name": "Zsömle",
+            "animaltype": "KUTYA",
+            "breed": "vizsla keverék",
+            "age": 2,
+            "gender": "KAN",
+            "arrivalDate": "2026-05-18",
+            "status": "PROBAIDON",
+            "kennelId": null
+        },
+        {
+            "id": 3,
+            "name": "Cirmi",
+            "animaltype": "MACSKA",
+            "breed": "házi rövidszőrű",
+            "age": 5,
+            "gender": "NOSTENY",
+            "arrivalDate": "2025-11-21",
+            "status": "OROKBEFOGADOTT",
+            "kennelId": null,
+            "adoptionDate": "2026-01-15"
+        },
+        {
+            "id": 4,
+            "name": "Pötyi",
+            "animaltype": "MACSKA",
+            "breed": "házi rövidszőrű",
+            "age": 1,
+            "gender": "NOSTENY",
+            "arrivalDate": "2026-06-09",
+            "status": "OROKBEFOGADHATO",
+            "kennelId": 300
+        },
+        {
+            "id": 5,
+            "name": "Füge",
+            "animaltype": "MACSKA",
+            "breed": "cirmos",
+            "age": 3,
+            "gender": "KAN",
+            "arrivalDate": "2026-07-01",
+            "status": "OROKBEFOGADHATO",
+            "kennelId": 300
+        }
+    ],
+    "healthRecords": [
+        {
+            "id": 0,
+            "animalId": 0,
+            "date": "2026-03-13",
+            "type": "általános vizsgálat",
+            "performedBy": "Dr. Tóth Márton"
+        },
+        {
+            "id": 1,
+            "animalId": 1,
+            "date": "2026-04-03",
+            "type": "oltás",
+            "performedBy": "Dr. Tóth Márton"
+        },
+        {
+            "id": 2,
+            "animalId": 4,
+            "date": "2026-06-10",
+            "type": "általános vizsgálat",
+            "performedBy": "Dr. Varga Eszter"
+        }
+    ],
+    "adopters": [
+        {
+            "id": 0,
+            "name": "Tóth Réka",
+            "email": "reka.toth@example.com",
+            "phone": "+36 30 123 4567"
+        },
+        {
+            "id": 1,
+            "name": "Farkas Bence",
+            "email": "bence.farkas@example.com",
+            "phone": "+36 20 234 5678"
+        },
+        {
+            "id": 2,
+            "name": "Kiss Dóra",
+            "email": "dora.kiss@example.com",
+            "phone": "+36 70 345 6789"
+        }
+    ],
+    "adoptionApplications": [
+        {
+            "id": 0,
+            "animalId": 0,
+            "adopterId": 0,
+            "applicationDate": "2026-08-02",
+            "status": "ELUTASITOTT"
+        },
+        {
+            "id": 1,
+            "animalId": 0,
+            "adopterId": 1,
+            "applicationDate": "2026-08-04",
+            "status": "ELBIRALAS_ALATT"
+        },
+        {
+            "id": 2,
+            "animalId": 2,
+            "adopterId": 2,
+            "applicationDate": "2026-08-11",
+            "status": "PROBAIDOS"
+        },
+        {
+            "id": 3,
+            "animalId": 3,
+            "adopterId": 0,
+            "applicationDate": "2025-12-20",
+            "status": "ELFOGADOTT"
+        }
+    ],
+    "administrators": [
+        {
+            "id": 0,
+            "name": "Admin"
+        }
+    ]
+}
