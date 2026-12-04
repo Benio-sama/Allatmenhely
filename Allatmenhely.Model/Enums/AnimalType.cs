@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Enums
 {
-    enum AnimalType
+    public enum AnimalType
     {
         MACSKA,
         KUTYA,

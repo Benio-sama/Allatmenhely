@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Allatmenhely.Model.Enums
 {
-    enum AnimalStatus
+    public enum AnimalStatus
     {
         OROKBEFOGADHATO,
         KARANTENBAN,
