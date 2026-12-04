@@ -4,9 +4,10 @@ using System.Text;
 
 namespace Allatmenhely.Model.Enums
 {
-    enum ApplicationStatus
+    public enum ApplicationStatus
     {
         ELBIRALAS_ALATT,
+        PROBAIDOS,
         ELFOGADOTT,
         ELUTASITOTT,
     }

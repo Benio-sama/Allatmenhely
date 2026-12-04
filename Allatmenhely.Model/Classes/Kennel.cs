@@ -25,7 +25,7 @@ namespace Allatmenhely.Model.Classes
         public int Id { get => id; set => id = value; }
         public int Capacity { get => capacity; set => capacity = value; }
         public bool IsActive { get => isActive; set => isActive = value; }
-        internal AnimalType Animaltype { get => animaltype; set => animaltype = value; }
+        public AnimalType Animaltype { get => animaltype; set => animaltype = value; }
         public List<Animal> Animals { get => animals; set => animals = value; }
 
         public string toString()

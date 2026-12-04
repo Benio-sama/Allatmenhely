@@ -16,18 +16,9 @@ namespace Allatmenhely.Logic.Logic
             _personService = personService;
         }
 
-        public string GetAllAnimals()
+        public List<Animal> GetAllAnimals()
         {
-            if (_data.animals.Count == 0)
-            {
-                throw new InvalidOperationException("No animals found in the shelter.");
-            }
-            return string.Join(Environment.NewLine, _data.animals.Select(a => a.ToString()));
-        }
-
-        public string GetAnimalById(int id)
-        {
-            return _data.animals.FirstOrDefault(a => a.Id == id)?.ToString() ?? $"Animal with ID {id} not found.";
+            return _data.animals;
         }
 
         public Animal FindAnimalById(int id)
@@ -45,37 +36,100 @@ namespace Allatmenhely.Logic.Logic
             return FindAnimalById(id).Animaltype;
         }
 
-        public Animal AddAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
+        public Animal CreateAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
         {
-            if (!_personService.IsAdmin(currentRole))
+            RequireCaregiver(currentRole);
+            if (string.IsNullOrWhiteSpace(name))
             {
-                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+                throw new ArgumentException("Animal name cannot be empty.");
             }
-
-            var animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, adoptionDate, healthRecords);
+            if (age < 0)
+            {
+                throw new ArgumentException("Animal age cannot be negative.");
+            }
+            if (arrivalDate > DateTime.Now)
+            {
+                throw new ArgumentException("Arrival date cannot be in the future.");
+            }
+            if (adoptionDate.HasValue && adoptionDate.Value < arrivalDate)
+            {
+                throw new ArgumentException("Adoption date cannot be before arrival date.");
+            }
+            if (string.IsNullOrWhiteSpace(breed))
+            {
+                throw new ArgumentException("Breed cannot be empty.");
+            }
+            Animal animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, adoptionDate, healthRecords ?? new List<HealthRecord>());
             _data.AddAnimal(animal);
-
             return animal;
         }
 
-        public void Rename(Role currentRole, int id, string newName)
+        public List<Animal> SearchAnimals(AnimalType? animalType = null, int? minAge = null, int? maxAge = null, AnimalGender? gender = null, AnimalStatus? status = null, string? breed = null)
         {
-            FindAnimalById(id).Rename(currentRole, newName);
+            IEnumerable<Animal> query = _data.animals;
+            if (animalType.HasValue)
+            {
+                query = query.Where(a => a.Animaltype == animalType.Value);
+            }
+            if (minAge.HasValue)
+            {
+                query = query.Where(a => a.Age >= minAge.Value);
+            }
+            if (maxAge.HasValue)
+            {
+                query = query.Where(a => a.Age <= maxAge.Value);
+            }
+            if (gender.HasValue)
+            {
+                query = query.Where(a => a.Gender == gender.Value);
+            }
+            if (status.HasValue)
+            {
+                query = query.Where(a => a.Status == status.Value);
+            }
+            if (!string.IsNullOrWhiteSpace(breed))
+            {
+                query = query.Where(a => a.Breed.Contains(breed, StringComparison.OrdinalIgnoreCase));
+            }
+            return query.ToList();
         }
 
-        public void SetBreed(Role currentRole, int id, string newBreed)
+        public void UpdateAnimal(Role currentRole, int id, string? newName = null, string? newBreed = null, int? newAge = null, AnimalGender? newGender = null, AnimalStatus? newStatus = null)
         {
-            FindAnimalById(id).SetBreed(currentRole, newBreed);
+            RequireCaregiver(currentRole);
+            Animal animal = FindAnimalById(id);
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                throw new ArgumentException("Animal name cannot be empty.");
+            }
+            animal.Name = newName;
+            if (string.IsNullOrWhiteSpace(newBreed))
+            {
+                throw new ArgumentException("Breed cannot be empty.");
+            }
+            animal.Breed = newBreed;
+            if (newAge!.Value < 0)
+            {
+                throw new ArgumentException("Animal age cannot be negative.");
+                
+            }
+            animal.Age = newAge.Value;
+            if (newGender.HasValue)
+            {
+                animal.Gender = newGender.Value;
+            }
+            if (newStatus.HasValue)
+            {
+                animal.Status = newStatus.Value;
+            }
         }
 
-        public void SetAge(Role currentRole, int id, int newAge)
+        private void RequireCaregiver(Role currentRole)
         {
-            FindAnimalById(id).SetAge(currentRole, newAge);
-        }
-
-        public void ChangeStatus(Role currentRole, int id, AnimalStatus newStatus)
-        {
-            FindAnimalById(id).ChangeStatus(currentRole, newStatus);
+            if (!_personService.IsCareGiver(currentRole))
+            {
+                throw new InvalidOperationException("To use this, you need to be a GONDOZO!");
+            }
         }
     }
 }

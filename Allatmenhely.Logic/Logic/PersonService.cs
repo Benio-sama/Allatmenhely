@@ -14,5 +14,10 @@ namespace Allatmenhely.Logic.Logic
         {
             return role == Role.GONDOZO;
         }
+
+        public bool IsAdopter(Role role)
+        {
+            return role == Role.JELENTKEZO;
+        }
     }
 }

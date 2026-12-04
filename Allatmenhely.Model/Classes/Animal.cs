@@ -39,8 +39,8 @@ namespace Allatmenhely.Model.Classes
         public DateTime ArrivalDate { get => arrivalDate; set => arrivalDate = value; }
         public DateTime? AdoptionDate { get => adoptionDate; set => adoptionDate = value; }
         public AnimalType Animaltype { get => animaltype; set => animaltype = value; }
-        internal AnimalGender Gender { get => gender; set => gender = value; }
-        internal AnimalStatus Status { get => status; set => status = value; }
+        public AnimalGender Gender { get => gender; set => gender = value; }
+        public AnimalStatus Status { get => status; set => status = value; }
         public List<HealthRecord> HealthRecords { get => healthRecords; set => healthRecords = value; }
 
         public string toString()
