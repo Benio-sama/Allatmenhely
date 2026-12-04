@@ -11,15 +11,15 @@ namespace Allatmenhely.DAL.Repository
         public static ShelterData LoadShelterDataFromFile()
         {
             string json = File.ReadAllText(path);
-
-            ShelterData data = JsonSerializer.Deserialize<ShelterData>(json);
-
+            var options = new JsonSerializerOptions{ PropertyNameCaseInsensitive = true, IncludeFields = true };
+            ShelterData data = JsonSerializer.Deserialize<ShelterData>(json, options);
             return data;
         }
 
         public static void SaveShelterDataToFile(ShelterData data)
         {
-            string json = JsonSerializer.Serialize(data);
+            var options = new JsonSerializerOptions{ PropertyNameCaseInsensitive = true, IncludeFields = true };
+            string json = JsonSerializer.Serialize(data, options);
             File.WriteAllText(path, json);
         }
     }

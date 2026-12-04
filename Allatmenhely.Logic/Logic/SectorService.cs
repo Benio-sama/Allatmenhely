@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System;
-using System.Linq;
 using Allatmenhely.Model.Classes;
 using Allatmenhely.Model.Enums;
 using System.Linq;
@@ -12,55 +10,81 @@ namespace Allatmenhely.Logic.Logic
     public class SectorService
     {
         private readonly ShelterData _data;
-        private readonly Kennel _kennel;
-        private readonly Sector _sector;
         private readonly PersonService _personService;
 
-        public SectorService(ShelterData data, Kennel kennel, Sector sector, PersonService personService)
+        public SectorService(ShelterData data, PersonService personService)
         {
             _data = data;
-            _kennel = kennel;
-            _sector = sector;
             _personService = personService;
         }
 
-        private Sector FindSectorByKennelId(int id)
-        {
-            Sector sector = _data.sectors.FirstOrDefault(s => s.kennels.Any(k => k.Id == id));
-            if (sector == null)
-            {
-                throw new InvalidOperationException($"Sector with ID {id} not found");
-            }
-            return sector;
-        }
-
-        private Sector FindSectorById(int id)
+        public Sector FindSectorById(int id)
         {
             return _data.sectors.FirstOrDefault(s => s.Id == id) ?? throw new InvalidOperationException($"Sector with ID {id} not found");
         }
 
         public Sector CreateSector(Role currentRole, string name, bool isActive, List<Kennel> kennels)
         {
-            if (!_personService.IsAdmin(currentRole))
+            RequireAdministrator(currentRole);
+            if (string.IsNullOrWhiteSpace(name))
             {
-                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+                throw new ArgumentException("Sector name cannot be empty.");
+            }
+            if (kennels != null && kennels.Count > 10)
+            {
+                throw new InvalidOperationException("A sector can have at most 10 kennels.");
             }
             int id = _data.NextSectorId();
-            Sector sector = new Sector(id, name, isActive, kennels);
+            Sector sector = new Sector(id, name, isActive, kennels ?? new List<Kennel>());
             _data.AddSector(sector);
             return sector;
         }
-        
-        public void AddKennelToSector(int secId, Kennel kennel, Role currentRole, Sector sector)
+
+        public void UpdateSector(Role currentRole, int sectorId, string newName)
         {
-            if (!_personService.IsAdmin(currentRole))
+            RequireAdministrator(currentRole);
+            if (string.IsNullOrWhiteSpace(newName))
             {
-                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+                throw new ArgumentException("Sector name cannot be empty.");
             }
-            sector = FindSectorById(secId);
+            Sector sector = FindSectorById(sectorId);
+            sector.Name = newName;
+        }
+
+        public void DeactivateSector(Role currentRole, int sectorId)
+        {
+            RequireAdministrator(currentRole);
+            Sector sector = FindSectorById(sectorId);
+            if (!sector.IsActive)
+            {
+                throw new InvalidOperationException($"Sector with ID {sectorId} is already inactive.");
+            }
+            if (sector.Kennels.Any(k => k.IsActive))
+            {
+                throw new InvalidOperationException($"Cannot deactivate sector with ID {sectorId} because it still contains active kennels.");
+            }
+            sector.IsActive = false;
+        }
+
+        public void ActivateSector(Role currentRole, int sectorId)
+        {
+            RequireAdministrator(currentRole);
+            Sector sector = FindSectorById(sectorId);
+            sector.IsActive = true;
+        }
+
+        public List<Sector> GetAllSectors()
+        {
+            return _data.sectors;
+        }
+
+        public void AddKennelToSector(int sectorId, Kennel kennel, Role currentRole)
+        {
+            RequireAdministrator(currentRole);
+            Sector sector = FindSectorById(sectorId);
             if (sector == null)
             {
-                throw new InvalidOperationException($"Sector with ID {secId} not found");
+                throw new InvalidOperationException($"Sector with ID {sectorId} not found");
             }
             if (kennel.Animals.Count > kennel.Capacity)
             {
@@ -70,7 +94,23 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new InvalidOperationException($"Sector with ID {sector.Id} has reached its maximum capacity of 10 kennels");
             }
+            if (sector.Kennels.Any(k => k.Id == kennel.Id))
+            {
+                throw new InvalidOperationException($"Kennel with ID {kennel.Id} is already in sector with ID {sector.Id}");
+            }
+            if (!sector.IsActive)
+            {
+                throw new InvalidOperationException($"Sector with ID {sector.Id} is inactive");
+            }
             sector.Kennels.Add(kennel);
+        }
+
+        private void RequireAdministrator(Role currentRole)
+        {
+            if (!_personService.IsAdmin(currentRole))
+            {
+                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+            }
         }
     }
 }
