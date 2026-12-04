@@ -39,6 +39,12 @@ namespace Allatmenhely.Logic.Logic
             return healthRecord;
         }
 
+        public List<HealthRecord> GetAllHealthRecords(Role currentRole)
+        {
+            RequireCaregiver(currentRole);
+            return _data.healthRecords;
+        }
+
         public void CreateHealthRecord(Role currentRole, int animalId, string type, DateTime date, string performedBy)
         {
             RequireCaregiver(currentRole);
@@ -57,6 +63,7 @@ namespace Allatmenhely.Logic.Logic
             }
             HealthRecord healthRecord = new HealthRecord(_data.NextHealthRecordId(), animalId, date, type, performedBy);
             animal.HealthRecords.Add(healthRecord);
+            _data.AddHealthRecord(healthRecord);
         }
 
         private void RequireCaregiver(Role currentRole)

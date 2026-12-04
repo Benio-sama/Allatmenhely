@@ -13,4 +13,10 @@
     <ProjectReference Include="..\Allatmenhely.Model\Allatmenhely.Model.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="allatmenhely.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

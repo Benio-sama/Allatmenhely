@@ -17,7 +17,9 @@ namespace Allatmenhely.Model.Classes
         private AnimalStatus status;
         private int? kennelId;
         private DateTime? adoptionDate;
-        private List<HealthRecord> healthRecords;
+        private List<HealthRecord> healthRecords = new List<HealthRecord>();
+
+        public Animal() { }
 
         public Animal(int id, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, List<HealthRecord> healthRecords)
         {

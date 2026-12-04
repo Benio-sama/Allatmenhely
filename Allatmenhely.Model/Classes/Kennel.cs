@@ -12,7 +12,7 @@ namespace Allatmenhely.Model.Classes
         private AnimalType animaltype;
         private int capacity;
         private bool isActive;
-        private List<Animal> animals;
+        private List<Animal> animals = new List<Animal>();
 
         public Kennel(int id, AnimalType animaltype, int capacity, bool isActive, List<Animal> animals)
         {

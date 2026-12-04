@@ -73,8 +73,9 @@ namespace Allatmenhely.Logic.Logic
             sector.IsActive = true;
         }
 
-        public List<Sector> GetAllSectors()
+        public List<Sector> GetAllSectors(Role currentRole)
         {
+            RequireAdministrator(currentRole);
             return _data.sectors;
         }
 

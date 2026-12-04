@@ -9,7 +9,7 @@ namespace Allatmenhely.Model.Classes
         private int id;
         private string name;
         private bool isActive;
-        private List<Kennel> kennels;
+        private List<Kennel> kennels = new List<Kennel>();
 
         public Sector(int id, string name, bool isActive, List<Kennel> kennels)
         {

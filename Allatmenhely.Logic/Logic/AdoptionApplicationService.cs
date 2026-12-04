@@ -44,11 +44,11 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new InvalidOperationException($"Animal with ID {animalId} is not available for adoption.");
             }
-            if (FindAdoptionApplicationByAdopterId(adopterId).Any(app => app.Animal.Id == animalId))
+            if (FindAdoptionApplicationByAdopterId(adopterId).Any(app => app.AnimalId == animalId))
             {
                 throw new InvalidOperationException($"Adopter with ID {adopterId} has already applied for this animal.");
             }
-            AdoptionApplication application = new AdoptionApplication(_data.NextAdoptionApplicationId(), applicationDate, ApplicationStatus.ELBIRALAS_ALATT, adopter, animal);
+            AdoptionApplication application = new AdoptionApplication(_data.NextAdoptionApplicationId(), applicationDate, ApplicationStatus.ELBIRALAS_ALATT, adopterId, animalId);
             _data.AddAdoptionApplication(application);
             return application;
         }
@@ -74,7 +74,8 @@ namespace Allatmenhely.Logic.Logic
         {
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
-            if (application.Status == ApplicationStatus.ELBIRALAS_ALATT && newStatus == ApplicationStatus.PROBAIDOS && application.Animal.Status == AnimalStatus.OROKBEFOGADHATO)
+            Animal animal = _animalService.FindAnimalById(application.AnimalId);
+            if (application.Status == ApplicationStatus.ELBIRALAS_ALATT && newStatus == ApplicationStatus.PROBAIDOS && animal.Status == AnimalStatus.OROKBEFOGADHATO)
             {
                 TrialAdoptionApplication(currentRole, applicationId);
             }
@@ -96,7 +97,7 @@ namespace Allatmenhely.Logic.Logic
             }
             else
             {
-                throw new InvalidOperationException($"Invalid status transition from {application.Status} to {newStatus} (Animal Status: {application.Animal.Status}).");
+                throw new InvalidOperationException($"Invalid status transition from {application.Status} to {newStatus} (Animal Status: {animal.Status}).");
             }
             return $"Adoption application with ID {applicationId} status updated to {newStatus}.";
         }
@@ -115,7 +116,7 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new InvalidOperationException($"Animal with ID {animalId} not found.");
             }
-            List<AdoptionApplication> applications = _data.adoptionApplications.FindAll(app => app.Animal.Id == animalId);
+            List<AdoptionApplication> applications = _data.adoptionApplications.FindAll(application => application.AnimalId == animalId);
             return applications;
         }
 
@@ -125,7 +126,7 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new InvalidOperationException($"Adopter with ID {adopterId} not found.");
             }
-            List<AdoptionApplication> applications = _data.adoptionApplications.FindAll(app => app.Adopter.Id == adopterId);
+            List<AdoptionApplication> applications = _data.adoptionApplications.FindAll(application => application.AdopterId == adopterId);
             return applications;
         }
 
@@ -134,36 +135,39 @@ namespace Allatmenhely.Logic.Logic
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
             application.Status = ApplicationStatus.ELUTASITOTT;
-            application.Animal.Status = AnimalStatus.OROKBEFOGADHATO;
+            _animalService.FindAnimalById(application.AnimalId).Status = AnimalStatus.OROKBEFOGADHATO;
         }
 
         private void TrialAdoptionApplication(Role currentRole, int applicationId)
         {
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
-            Kennel kennel = _kennelService.FindKennelById(application.Animal.KennelId!.Value);
+            Animal animal = _animalService.FindAnimalById(application.AnimalId);
+            Kennel kennel = _kennelService.FindKennelById(animal.KennelId!.Value);
             application.Status = ApplicationStatus.PROBAIDOS;
-            application.Animal.Status = AnimalStatus.PROBAIDON;
-            _kennelService.RemoveAnimalFromKennel(currentRole, kennel.Id, application.Animal);
+            animal.Status = AnimalStatus.PROBAIDON;
+            _kennelService.RemoveAnimalFromKennel(currentRole, kennel.Id, animal);
         }
 
         private void FailedAdoptionApplication(Role currentRole, int applicationId, int kennelId)
         {
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
+            Animal animal = _animalService.FindAnimalById(application.AnimalId);
             application.Status = ApplicationStatus.ELUTASITOTT;
-            application.Animal.Status = AnimalStatus.OROKBEFOGADHATO;
-            _kennelService.AddAnimalToKennel(currentRole, kennelId, application.Animal);
+            animal.Status = AnimalStatus.OROKBEFOGADHATO;
+            _kennelService.AddAnimalToKennel(currentRole, kennelId, animal);
         }
 
         private void AcceptAdoptionApplication(Role currentRole, int applicationId)
         {
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
+            Animal animal = _animalService.FindAnimalById(application.AnimalId);
             application.Status = ApplicationStatus.ELFOGADOTT;
-            application.Animal.Status = AnimalStatus.OROKBEFOGADOTT;
-            application.Animal.AdoptionDate = DateTime.Now;
-            application.Animal.KennelId = null;
+            animal.Status = AnimalStatus.OROKBEFOGADOTT;
+            animal.AdoptionDate = DateTime.Now;
+            animal.KennelId = null;
         }
 
         private void RequireCaregiver(Role currentRole)
