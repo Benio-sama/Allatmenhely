@@ -76,23 +76,18 @@ namespace Allatmenhely.Logic.Logic
             kennel.IsActive = true;
         }
 
-        public Kennel FindKennelById(int id)
+        public Kennel FindKennelById(int kennelId)
         {
-            return _data.kennels.FirstOrDefault(k => k.Id == id) ?? throw new ArgumentException($"Kennel with ID {id} not found");
+            return _data.kennels.FirstOrDefault(k => k.Id == kennelId) ?? throw new ArgumentException($"Kennel with ID {kennelId} not found");
         }
 
-        public Kennel FindKennelByAnimalId(int animalId)
-        {
-            return _data.kennels.FirstOrDefault(k => k.Animals.Any(a => a.Id == animalId)) ?? throw new ArgumentException($"No kennel found for animal with ID {animalId}");
-        }
-
-        public void AddAnimalToKennel(Role currentRole, int id, Animal animal)
+        public void AddAnimalToKennel(Role currentRole, int kennelId, Animal animal)
         {
             RequireCaregiver(currentRole);
-            Kennel kennel = FindKennelById(id);
+            Kennel kennel = FindKennelById(kennelId);
             if (kennel.Animals.Count >= kennel.Capacity)
             {
-                throw new InvalidOperationException($"Kennel with ID {id} has reached its maximum capacity of {kennel.Capacity} animals");
+                throw new InvalidOperationException($"Kennel with ID {kennelId} has reached its maximum capacity of {kennel.Capacity} animals");
             }
             if (kennel.Animaltype != animal.Animaltype)
             {
@@ -100,24 +95,26 @@ namespace Allatmenhely.Logic.Logic
             }
             if (!kennel.IsActive)
             {
-                throw new InvalidOperationException($"Kennel with ID {id} is not active");
+                throw new InvalidOperationException($"Kennel with ID {kennelId} is not active");
             }
             if (_data.kennels.Any(k => k.Animals.Contains(animal)))
             {
                 throw new InvalidOperationException($"Animal with ID {animal.Id} is already in a Kennel");
             }
             kennel.Animals.Add(animal);
+            animal.KennelId = kennelId;
         }
 
-        public void RemoveAnimalFromKennel(Role currentRole, int id, Animal animal)
+        public void RemoveAnimalFromKennel(Role currentRole, int kennelId, Animal animal)
         {
             RequireCaregiver(currentRole);
-            Kennel kennel = FindKennelById(id);
+            Kennel kennel = FindKennelById(kennelId);
             if (!kennel.Animals.Contains(animal))
             {
-                throw new InvalidOperationException($"Animal not found in Kennel with ID {id}");
+                throw new InvalidOperationException($"Animal not found in Kennel with ID {kennelId}");
             }
             kennel.Animals.Remove(animal);
+            animal.KennelId = null;
         }
 
         public List<Kennel> GetAllKennels(Role currentRole)

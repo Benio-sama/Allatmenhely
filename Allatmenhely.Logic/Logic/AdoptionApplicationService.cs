@@ -141,7 +141,7 @@ namespace Allatmenhely.Logic.Logic
         {
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
-            Kennel kennel = _kennelService.FindKennelByAnimalId(application.Animal.Id);
+            Kennel kennel = _kennelService.FindKennelById(application.Animal.KennelId!.Value);
             application.Status = ApplicationStatus.PROBAIDOS;
             application.Animal.Status = AnimalStatus.PROBAIDON;
             _kennelService.RemoveAnimalFromKennel(currentRole, kennel.Id, application.Animal);
@@ -163,6 +163,7 @@ namespace Allatmenhely.Logic.Logic
             application.Status = ApplicationStatus.ELFOGADOTT;
             application.Animal.Status = AnimalStatus.OROKBEFOGADOTT;
             application.Animal.AdoptionDate = DateTime.Now;
+            application.Animal.KennelId = null;
         }
 
         private void RequireCaregiver(Role currentRole)

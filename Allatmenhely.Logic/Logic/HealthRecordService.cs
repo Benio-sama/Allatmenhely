@@ -24,6 +24,7 @@ namespace Allatmenhely.Logic.Logic
             RequireCaregiver(currentRole);
             Animal animal = _animalService.FindAnimalById(animalId);
             animal.HealthRecords.Add(healthRecord);
+            healthRecord.AnimalId = animalId;
         }
         
         public HealthRecord GetHealthRecordById(Role currentRole, int animalId, int healthRecordId)
@@ -54,7 +55,7 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new ArgumentException("Health record performed by cannot be empty.");
             }
-            HealthRecord healthRecord = new HealthRecord(_data.NextHealthRecordId(), date, type, performedBy);
+            HealthRecord healthRecord = new HealthRecord(_data.NextHealthRecordId(), animalId, date, type, performedBy);
             animal.HealthRecords.Add(healthRecord);
         }
 

@@ -15,10 +15,11 @@ namespace Allatmenhely.Model.Classes
         private AnimalGender gender;
         private DateTime arrivalDate;
         private AnimalStatus status;
+        private int? kennelId;
         private DateTime? adoptionDate;
         private List<HealthRecord> healthRecords;
 
-        public Animal(int id, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, DateTime? adoptionDate, List<HealthRecord> healthRecords)
+        public Animal(int id, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, List<HealthRecord> healthRecords)
         {
             this.id = id;
             this.name = name;
@@ -28,7 +29,8 @@ namespace Allatmenhely.Model.Classes
             this.gender = animalGender;
             this.arrivalDate = arrivalDate;
             this.status = status;
-            this.adoptionDate = adoptionDate;
+            this.kennelId = null;
+            this.adoptionDate = null;
             this.healthRecords = healthRecords;
         }
 
@@ -40,48 +42,13 @@ namespace Allatmenhely.Model.Classes
         public DateTime? AdoptionDate { get => adoptionDate; set => adoptionDate = value; }
         public AnimalType Animaltype { get => animaltype; set => animaltype = value; }
         public AnimalGender Gender { get => gender; set => gender = value; }
+        public int? KennelId { get => kennelId; set => kennelId = value; }  
         public AnimalStatus Status { get => status; set => status = value; }
         public List<HealthRecord> HealthRecords { get => healthRecords; set => healthRecords = value; }
 
         public string toString()
         {
-            return $"ID: {id}, Name: {name}, Type: {Animaltype}, Breed: {breed}, Age: {age}, Gender: {gender}, Arrival Date: {arrivalDate.ToShortDateString()}, Status: {status}, Adoption Date: {(adoptionDate == DateTime.MinValue ? "N/A" : adoptionDate?.ToShortDateString())}, Health Records: {healthRecords.Count}";
-        }
-
-        private static void RequireCaregiver(Role currentRole)
-        {
-            if (currentRole != Role.GONDOZO)
-                throw new InvalidOperationException("To use this, you need to be a Caregiver!");
-        }
-
-        public void Rename(Role currentRole, string newName)
-        {
-            RequireCaregiver(currentRole);
-            if (string.IsNullOrWhiteSpace(newName))
-                throw new ArgumentException("Name cannot be empty.");
-            name = newName;
-        }
-
-        public void SetBreed(Role currentRole, string newBreed)
-        {
-            RequireCaregiver(currentRole);
-            if (string.IsNullOrWhiteSpace(newBreed))
-                throw new ArgumentException("Breed cannot be empty.");
-            breed = newBreed;
-        }
-
-        public void SetAge(Role currentRole, int newAge)
-        {
-            RequireCaregiver(currentRole);
-            if (newAge < 0 || newAge > 25)
-                throw new ArgumentException("Age must be between 0 and 25.");
-            age = newAge;
-        }
-
-        public void ChangeStatus(Role currentRole, AnimalStatus newStatus)
-        {
-            RequireCaregiver(currentRole);
-            status = newStatus;
+            return $"ID: {id}, Name: {name}, Type: {Animaltype}, Breed: {breed}, Age: {age}, Gender: {gender}, Arrival Date: {arrivalDate.ToShortDateString()}, Status: {status}, Kennel ID: {kennelId}, Adoption Date: {(adoptionDate == DateTime.MinValue ? "N/A" : adoptionDate?.ToShortDateString())}, Health Records: {healthRecords.Count}";
         }
     }
 }
