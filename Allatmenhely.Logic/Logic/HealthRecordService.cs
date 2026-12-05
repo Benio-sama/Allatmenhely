@@ -34,7 +34,7 @@ namespace Allatmenhely.Logic.Logic
             HealthRecord healthRecord = animal.HealthRecords.FirstOrDefault(hr => hr.Id == healthRecordId);
             if (healthRecord == null)
             {
-                throw new InvalidOperationException($"Health record with ID {healthRecordId} not found for animal with ID {animalId}.");
+                throw new ArgumentNullException($"Health record with ID {healthRecordId} not found for animal with ID {animalId}.");
             }
             return healthRecord;
         }
@@ -51,7 +51,7 @@ namespace Allatmenhely.Logic.Logic
             Animal animal = _animalService.FindAnimalById(animalId);
             if (string.IsNullOrWhiteSpace(type))
             {
-                throw new ArgumentException("Health record type cannot be empty.");
+                throw new ArgumentNullException("Health record type cannot be empty.");
             }
             if (date > DateTime.Now)
             {
@@ -59,7 +59,7 @@ namespace Allatmenhely.Logic.Logic
             }
             if (string.IsNullOrWhiteSpace(performedBy))
             {
-                throw new ArgumentException("Health record performed by cannot be empty.");
+                throw new ArgumentNullException("Health record performed by cannot be empty.");
             }
             HealthRecord healthRecord = new HealthRecord(_data.NextHealthRecordId(), animalId, date, type, performedBy);
             animal.HealthRecords.Add(healthRecord);
@@ -70,7 +70,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsCareGiver(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be a GONDOZO!");
+                throw new UnauthorizedAccessException("To use this, you need to be a GONDOZO!");
             }
         }
     }    

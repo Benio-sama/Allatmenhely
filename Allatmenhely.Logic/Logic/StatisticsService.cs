@@ -79,7 +79,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (currentRole != Role.ADMIN)
             {
-                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+                throw new UnauthorizedAccessException("To use this, you need to be an ADMIN!");
             }
         }
     }

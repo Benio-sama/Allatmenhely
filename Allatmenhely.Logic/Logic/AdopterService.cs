@@ -32,7 +32,12 @@ namespace Allatmenhely.Logic.Logic
 
         public Adopter FindAdopterById(int adopterId)
         {
-            return _data.adopters.Find(a => a.Id == adopterId);
+            Adopter adopter = _data.adopters.Find(a => a.Id == adopterId);
+            if (adopter == null)
+            {
+                throw new ArgumentNullException($"No adopter found with ID {adopterId}.");
+            }
+            return adopter;
         }
     }
 }

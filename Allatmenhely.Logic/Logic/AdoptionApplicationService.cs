@@ -28,18 +28,10 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsAdopter(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be an ADOPTER!");
+                throw new UnauthorizedAccessException("To use this, you need to be an ADOPTER!");
             }
             Animal animal = _animalService.FindAnimalById(animalId);
             Adopter adopter = _adopterService.FindAdopterById(adopterId);
-            if (animal == null)
-            {
-                throw new InvalidOperationException($"Animal with ID {animalId} not found.");
-            }
-            if (adopter == null)
-            {
-                throw new InvalidOperationException($"Adopter with ID {adopterId} not found.");
-            }
             if (animal.Status != AnimalStatus.OROKBEFOGADHATO)
             {
                 throw new InvalidOperationException($"Animal with ID {animalId} is not available for adoption.");
@@ -65,7 +57,7 @@ namespace Allatmenhely.Logic.Logic
             AdoptionApplication application = _data.adoptionApplications.Find(app => app.Id == applicationId);
             if (application == null)
             {
-                throw new InvalidOperationException($"Adoption application with ID {applicationId} not found.");
+                throw new ArgumentNullException($"Adoption application with ID {applicationId} not found.");
             }
             return application;
         }
@@ -91,7 +83,7 @@ namespace Allatmenhely.Logic.Logic
             {
                 if (kennelId == null)
                 {
-                    throw new InvalidOperationException("Kennel ID must be provided when rejecting a trial adoption application.");
+                    throw new ArgumentNullException("Kennel ID must be provided when rejecting a trial adoption application.");
                 }
                 FailedAdoptionApplication(currentRole, applicationId, (int)kennelId);
             }
@@ -114,7 +106,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (_animalService.FindAnimalById(animalId) == null)
             {
-                throw new InvalidOperationException($"Animal with ID {animalId} not found.");
+                throw new ArgumentNullException($"Animal with ID {animalId} not found.");
             }
             List<AdoptionApplication> applications = _data.adoptionApplications.FindAll(application => application.AnimalId == animalId);
             return applications;
@@ -124,7 +116,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (_adopterService.FindAdopterById(adopterId) == null)
             {
-                throw new InvalidOperationException($"Adopter with ID {adopterId} not found.");
+                throw new ArgumentNullException($"Adopter with ID {adopterId} not found.");
             }
             List<AdoptionApplication> applications = _data.adoptionApplications.FindAll(application => application.AdopterId == adopterId);
             return applications;
@@ -135,7 +127,6 @@ namespace Allatmenhely.Logic.Logic
             RequireCaregiver(currentRole);
             AdoptionApplication application = FindAdoptionApplicationById(currentRole, applicationId);
             application.Status = ApplicationStatus.ELUTASITOTT;
-            _animalService.FindAnimalById(application.AnimalId).Status = AnimalStatus.OROKBEFOGADHATO;
         }
 
         private void TrialAdoptionApplication(Role currentRole, int applicationId)
@@ -174,7 +165,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsCareGiver(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be a GONDOZO!");
+                throw new UnauthorizedAccessException("To use this, you need to be a GONDOZO!");
             }
         }
     }

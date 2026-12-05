@@ -41,7 +41,7 @@ namespace Allatmenhely.Model.Classes
             {
                 return 0;
             }
-            return sectors.SelectMany(s => s.Kennels).Select(k => k.Id).DefaultIfEmpty(0).Max() + 1;
+            return kennels.Select(k => k.Id).DefaultIfEmpty(0).Max() + 1;
         }
 
         public int NextAdoptionApplicationId()
