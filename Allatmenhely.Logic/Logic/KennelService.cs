@@ -78,7 +78,7 @@ namespace Allatmenhely.Logic.Logic
 
         public Kennel FindKennelById(int kennelId)
         {
-            return _data.kennels.FirstOrDefault(k => k.Id == kennelId) ?? throw new ArgumentException($"Kennel with ID {kennelId} not found");
+            return _data.kennels.FirstOrDefault(k => k.Id == kennelId) ?? throw new ArgumentNullException($"Kennel with ID {kennelId} not found");
         }
 
         public void AddAnimalToKennel(Role currentRole, int kennelId, Animal animal)
@@ -133,7 +133,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsCareGiver(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be a GONDOZO!");
+                throw new UnauthorizedAccessException("To use this, you need to be a GONDOZO!");
             }
         }
 
@@ -141,7 +141,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsAdmin(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+                throw new UnauthorizedAccessException("To use this, you need to be an ADMIN!");
             }
         }
     }

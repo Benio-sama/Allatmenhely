@@ -28,7 +28,7 @@ namespace Allatmenhely.Logic.Logic
             RequireAdministrator(currentRole);
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentException("Sector name cannot be empty.");
+                throw new ArgumentNullException("Sector name cannot be empty.");
             }
             if (kennels != null && kennels.Count > 10)
             {
@@ -45,7 +45,7 @@ namespace Allatmenhely.Logic.Logic
             RequireAdministrator(currentRole);
             if (string.IsNullOrWhiteSpace(newName))
             {
-                throw new ArgumentException("Sector name cannot be empty.");
+                throw new ArgumentNullException("Sector name cannot be empty.");
             }
             Sector sector = FindSectorById(sectorId);
             sector.Name = newName;
@@ -85,7 +85,7 @@ namespace Allatmenhely.Logic.Logic
             Sector sector = FindSectorById(sectorId);
             if (sector == null)
             {
-                throw new InvalidOperationException($"Sector with ID {sectorId} not found");
+                throw new ArgumentNullException($"Sector with ID {sectorId} not found");
             }
             if (kennel.Animals.Count > kennel.Capacity)
             {
@@ -111,7 +111,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsAdmin(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be an ADMIN!");
+                throw new UnauthorizedAccessException("To use this, you need to be an ADMIN!");
             }
         }
     }

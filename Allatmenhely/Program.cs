@@ -41,6 +41,12 @@ namespace Allatmenhely
             {
                 Console.WriteLine(caretaker.toString());
             });
+            shelterContext.AdminService.GetAllAdmins(Role.ADMIN).ForEach(admin =>
+            {
+                Console.WriteLine(admin.toString());
+            });
+
+            Console.ReadKey();
         }
     }
 }
