@@ -19,35 +19,35 @@
     "kennels": [
         {
             "id": 100,
-            "sectorId": 1,
+            "sectorId": 0,
             "animaltype": "KUTYA",
             "capacity": 3,
             "isActive": true
         },
         {
             "id": 101,
-            "sectorId": 1,
+            "sectorId": 0,
             "animaltype": "KUTYA",
             "capacity": 2,
             "isActive": true
         },
         {
             "id": 200,
-            "sectorId": 2,
+            "sectorId": 1,
             "animaltype": "KUTYA",
             "capacity": 4,
             "isActive": true
         },
         {
             "id": 300,
-            "sectorId": 3,
+            "sectorId": 2,
             "animaltype": "MACSKA",
             "capacity": 4,
             "isActive": true
         },
         {
             "id": 301,
-            "sectorId": 3,
+            "sectorId": 2,
             "animaltype": "MACSKA",
             "capacity": 3,
             "isActive": false
@@ -209,7 +209,7 @@
             "status": "ELFOGADOTT"
         }
     ],
-    "administrators": [
+    "admins": [
         {
             "id": 0,
             "name": "Admin"

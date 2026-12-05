@@ -26,7 +26,7 @@ namespace Allatmenhely.Logic.Logic
             Animal animal = _data.animals.FirstOrDefault(a => a.Id == id);
             if (animal == null)
             {
-                throw new KeyNotFoundException($"No animal found with ID {id}.");
+                throw new ArgumentNullException($"No animal found with ID {id}.");
             }
             return animal;
         }
@@ -41,7 +41,7 @@ namespace Allatmenhely.Logic.Logic
             RequireCaregiver(currentRole);
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentException("Animal name cannot be empty.");
+                throw new ArgumentNullException("Animal name cannot be empty.");
             }
             if (age < 0)
             {
@@ -53,7 +53,7 @@ namespace Allatmenhely.Logic.Logic
             }
             if (string.IsNullOrWhiteSpace(breed))
             {
-                throw new ArgumentException("Breed cannot be empty.");
+                throw new ArgumentNullException("Breed cannot be empty.");
             }
             Animal animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, healthRecords);
             _data.AddAnimal(animal);
@@ -96,12 +96,12 @@ namespace Allatmenhely.Logic.Logic
             Animal animal = FindAnimalById(id);
             if (string.IsNullOrWhiteSpace(newName))
             {
-                throw new ArgumentException("Animal name cannot be empty.");
+                throw new ArgumentNullException("Animal name cannot be empty.");
             }
             animal.Name = newName;
             if (string.IsNullOrWhiteSpace(newBreed))
             {
-                throw new ArgumentException("Breed cannot be empty.");
+                throw new ArgumentNullException("Breed cannot be empty.");
             }
             animal.Breed = newBreed;
             if (newAge!.Value < 0)
@@ -124,7 +124,7 @@ namespace Allatmenhely.Logic.Logic
         {
             if (!_personService.IsCareGiver(currentRole))
             {
-                throw new InvalidOperationException("To use this, you need to be a GONDOZO!");
+                throw new UnauthorizedAccessException("To use this, you need to be a GONDOZO!");
             }
         }
     }

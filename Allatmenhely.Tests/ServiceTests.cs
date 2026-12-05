@@ -90,8 +90,14 @@ namespace Allatmenhely.Tests
 
         #region Animal Service & Health Record Tests
 
+
+        [Fact]
+        public void Animal_Create_Throws_OnInvalidInputName()
+        {
+            Assert.Throws<ArgumentNullException>(() => _animalService.CreateAnimal(Role.GONDOZO, "", AnimalType.KUTYA, "Keverék", 4, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>()));
+        }
+
         [Theory]
-        [InlineData("", 2, -1)]
         [InlineData("Bodri", -3, -1)]
         [InlineData("Bodri", 2, 5)] 
         public void Animal_Create_Throws_OnInvalidInputs(string name, int age, int daysOffset)
@@ -117,7 +123,7 @@ namespace Allatmenhely.Tests
         {
             Animal dog = _animalService.CreateAnimal(Role.GONDOZO, "Foltos", AnimalType.KUTYA, "Vizsla", 2, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
 
-            Assert.Throws<InvalidOperationException>(() => _healthRecordService.CreateHealthRecord(Role.JELENTKEZO, dog.Id, "Oltás", DateTime.Now, "Dr. Kiss"));
+            Assert.Throws<UnauthorizedAccessException>(() => _healthRecordService.CreateHealthRecord(Role.JELENTKEZO, dog.Id, "Oltás", DateTime.Now, "Dr. Kiss"));
 
             _healthRecordService.CreateHealthRecord(Role.GONDOZO, dog.Id, "Veszettség elleni oltás", DateTime.Now, "Dr. Kiss");
             Assert.Single(dog.HealthRecords);
@@ -178,7 +184,7 @@ namespace Allatmenhely.Tests
             AdoptionApplication application = _adoptionApplicationService.CreateAdoptionApplication(Role.JELENTKEZO, cat.Id, adopter.Id, DateTime.Now);
             _adoptionApplicationService.UpdateAdoptionApplicationStatus(Role.GONDOZO, application.Id, ApplicationStatus.PROBAIDOS);
 
-            Assert.Throws<InvalidOperationException>(() => _adoptionApplicationService.UpdateAdoptionApplicationStatus(Role.GONDOZO, application.Id, ApplicationStatus.ELUTASITOTT));
+            Assert.Throws<ArgumentNullException>(() => _adoptionApplicationService.UpdateAdoptionApplicationStatus(Role.GONDOZO, application.Id, ApplicationStatus.ELUTASITOTT));
 
             _adoptionApplicationService.UpdateAdoptionApplicationStatus(Role.GONDOZO, application.Id, ApplicationStatus.ELUTASITOTT, newKennel.Id);
             Assert.Equal(ApplicationStatus.ELUTASITOTT, application.Status);
@@ -211,7 +217,7 @@ namespace Allatmenhely.Tests
             Assert.Equal(0, adoptions[AnimalType.MACSKA]);
 
             Assert.Throws<ArgumentException>(() => _statsService.GetIntakeStatistics(Role.ADMIN, end, start));
-            Assert.Throws<InvalidOperationException>(() => _statsService.GetIntakeStatistics(Role.GONDOZO, start, end));
+            Assert.Throws<UnauthorizedAccessException>(() => _statsService.GetIntakeStatistics(Role.GONDOZO, start, end));
         }
 
         #endregion

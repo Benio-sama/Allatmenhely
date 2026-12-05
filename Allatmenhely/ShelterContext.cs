@@ -20,6 +20,7 @@ namespace Allatmenhely
         public AdoptionApplicationService AdoptionApplicationService { get; }
         public CaretakerService CaretakerService { get; }
         public StatisticsService StatisticsService { get; }
+        public AdminService AdminService { get; }
 
         public Role CurrentRole { get; set; }
         public int CurrentUserId { get; set; }
@@ -36,11 +37,7 @@ namespace Allatmenhely
             AdoptionApplicationService = new AdoptionApplicationService(Data, PersonService, AnimalService, AdopterService, KennelService);
             CaretakerService = new CaretakerService(Data);
             StatisticsService = new StatisticsService(Data);
-        }
-
-        public void Save()
-        {
-            ShelterDataRepository.SaveShelterDataToFile(Data);
+            AdminService = new AdminService(Data);
         }
     }
 }
