@@ -45,6 +45,10 @@ namespace Allatmenhely.Menus
                             foreach (var a in available)
                             {
                                 Console.WriteLine($"[{a.Id}] {a.Name} ({a.Animaltype}, {a.Breed}, {a.Age} éves, {a.Gender}, {a.ArrivalDate.ToString("yyyy-MM-dd")})");
+                                foreach (var h in a.HealthRecords)
+                                {
+                                    Console.WriteLine($"  - [{h.Id}] {h.Type} ({h.PerformedBy} {h.Date.ToString("yyyy-MM-dd")})");
+                                }
                             }
                             break;
 
@@ -60,7 +64,7 @@ namespace Allatmenhely.Menus
                                 type = null;
                             }
                             int? maxAge = ConsoleHelper.ReadOptionalInt("Maximum életkor (Enter = mindegy): ");
-                            Console.WriteLine("Szűrés fajra? (1 = Igen, 0 = Mindegy)");
+                            Console.WriteLine("Szűrés nemre? (1 = Igen, 0 = Mindegy)");
                             AnimalGender? gender;
                             if (ConsoleHelper.ReadInt("Választás: ") == 1)
                             {

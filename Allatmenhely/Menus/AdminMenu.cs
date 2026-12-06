@@ -188,7 +188,11 @@ namespace Allatmenhely.Menus
             }
             int id = ConsoleHelper.ReadInt("\nMódosítandó kennel ID: ");
             var changekennel = _context.KennelService.FindKennelById(id);
-            AnimalType type = ConsoleHelper.ReadEnum<AnimalType>("Új állatfaj:");
+            AnimalType type = changekennel.Animaltype;
+            if (changekennel.Animals.Count == 0)
+            {
+                type = ConsoleHelper.ReadEnum<AnimalType>("Új állatfaj:");
+            }
             int capacity = ConsoleHelper.ReadInt("Új maximális kapacitás: ");
             _context.KennelService.UpdateKennel(_context.CurrentRole, id, type, capacity);
             Console.WriteLine("Kennel adatai sikeresen frissítve!");
