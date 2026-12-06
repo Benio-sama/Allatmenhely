@@ -120,6 +120,11 @@ namespace Allatmenhely.Logic.Logic
             }
         }
 
+        public List<Animal> GetAllAdoptableAnimals()
+        {
+            return _data.animals.Where(a => a.Status == AnimalStatus.OROKBEFOGADHATO).ToList();
+        } 
+
         private void RequireCaregiver(Role currentRole)
         {
             if (!_personService.IsCareGiver(currentRole))
