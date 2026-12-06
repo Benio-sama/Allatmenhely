@@ -20,7 +20,12 @@ namespace Allatmenhely.Logic.Logic
 
         public Sector FindSectorById(int id)
         {
-            return _data.sectors.FirstOrDefault(s => s.Id == id) ?? throw new InvalidOperationException($"Sector with ID {id} not found");
+            Sector sector = _data.sectors.FirstOrDefault(s => s.Id == id);
+            if (sector == null)
+            {
+                throw new InvalidOperationException($"Sector with ID {id} not found");
+            }
+            return sector;
         }
 
         public Sector CreateSector(Role currentRole, string name, bool isActive, List<Kennel> kennels)
@@ -38,6 +43,18 @@ namespace Allatmenhely.Logic.Logic
             Sector sector = new Sector(id, name, isActive, kennels ?? new List<Kennel>());
             _data.AddSector(sector);
             return sector;
+        }
+
+        public List<Sector> GetActiveSectors(Role currentRole)
+        {
+            RequireAdministrator(currentRole);
+            return _data.sectors.Where(s => s.IsActive).ToList();
+        }
+
+        public List<Sector> GetInactiveSectors(Role currentRole)
+        {
+            RequireAdministrator(currentRole);
+            return _data.sectors.Where(s => !s.IsActive).ToList();
         }
 
         public void UpdateSector(Role currentRole, int sectorId, string newName)
@@ -79,6 +96,12 @@ namespace Allatmenhely.Logic.Logic
             return _data.sectors;
         }
 
+        public List<Sector> GetAllAvailableSectors(Role currentRole)
+        {
+            RequireAdministrator(currentRole);
+            return _data.sectors.Where(s => s.IsActive && s.Kennels.Count < 10).ToList();
+        }
+
         public void AddKennelToSector(Role currentRole, int sectorId, Kennel kennel)
         {
             RequireAdministrator(currentRole);
@@ -102,6 +125,11 @@ namespace Allatmenhely.Logic.Logic
             if (!sector.IsActive)
             {
                 throw new InvalidOperationException($"Sector with ID {sector.Id} is inactive");
+            }
+            if (kennel.SectorId != null)
+            {
+                var currentSector = FindSectorById(kennel.SectorId.Value);
+                currentSector.Kennels.Remove(kennel);
             }
             sector.Kennels.Add(kennel);
             kennel.SectorId = sector.Id;

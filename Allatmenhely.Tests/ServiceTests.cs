@@ -53,9 +53,9 @@ namespace Allatmenhely.Tests
         public void Kennel_AddAnimal_Throws_OnSpeciesMismatchOrFullCapacity()
         {
             Kennel dogKennel = _kennelService.CreateKennel(Role.ADMIN, AnimalType.KUTYA, 1, true, new List<Animal>());
-            Animal cat = _animalService.CreateAnimal(Role.GONDOZO, "Cirmi", AnimalType.MACSKA, "Házimacska", 2, AnimalGender.NOSTENY, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
-            Animal dog1 = _animalService.CreateAnimal(Role.GONDOZO, "Rex", AnimalType.KUTYA, "Németjuhász", 4, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
-            Animal dog2 = _animalService.CreateAnimal(Role.GONDOZO, "Morzsi", AnimalType.KUTYA, "Puli", 1, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
+            Animal cat = _animalService.CreateAnimal(Role.GONDOZO, "Cirmi", AnimalType.MACSKA, "Házimacska", 2, AnimalGender.NOSTENY, null, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
+            Animal dog1 = _animalService.CreateAnimal(Role.GONDOZO, "Rex", AnimalType.KUTYA, "Németjuhász", 4, AnimalGender.KAN, null, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
+            Animal dog2 = _animalService.CreateAnimal(Role.GONDOZO, "Morzsi", AnimalType.KUTYA, "Puli", 1, AnimalGender.KAN, null, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
 
             Assert.Throws<InvalidOperationException>(() => _kennelService.AddAnimalToKennel(Role.GONDOZO, dogKennel.Id, cat));
 
@@ -67,7 +67,7 @@ namespace Allatmenhely.Tests
         public void Kennel_AddAnimal_Throws_WhenKennelIsInactive()
         {
             Kennel inactiveKennel = _kennelService.CreateKennel(Role.ADMIN, AnimalType.KUTYA, 2, false, new List<Animal>());
-            Animal dog = _animalService.CreateAnimal(Role.GONDOZO, "Buksi", AnimalType.KUTYA, "Keverék", 3, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
+            Animal dog = _animalService.CreateAnimal(Role.GONDOZO, "Buksi", AnimalType.KUTYA, "Keverék", 3, AnimalGender.KAN, null, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
 
             Assert.Throws<InvalidOperationException>(() => _kennelService.AddAnimalToKennel(Role.GONDOZO, inactiveKennel.Id, dog));
         }
@@ -76,7 +76,7 @@ namespace Allatmenhely.Tests
         public void Kennel_Deactivate_Throws_WhenNotEmpty_AndSucceeds_WhenEmpty()
         {
             Kennel kennel = _kennelService.CreateKennel(Role.ADMIN, AnimalType.KUTYA, 2, true, new List<Animal>());
-            Animal dog = _animalService.CreateAnimal(Role.GONDOZO, "Buksi", AnimalType.KUTYA, "Keverék", 3, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
+            Animal dog = _animalService.CreateAnimal(Role.GONDOZO, "Buksi", AnimalType.KUTYA, "Keverék", 3, AnimalGender.KAN, null, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>());
             _kennelService.AddAnimalToKennel(Role.GONDOZO, kennel.Id, dog);
 
             Assert.Throws<InvalidOperationException>(() => _kennelService.DeactivateKennel(Role.ADMIN, kennel.Id));
@@ -94,7 +94,7 @@ namespace Allatmenhely.Tests
         [Fact]
         public void Animal_Create_Throws_OnInvalidInputName()
         {
-            Assert.Throws<ArgumentNullException>(() => _animalService.CreateAnimal(Role.GONDOZO, "", AnimalType.KUTYA, "Keverék", 4, AnimalGender.KAN, DateTime.Now, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>()));
+            Assert.Throws<ArgumentNullException>(() => _animalService.CreateAnimal(Role.GONDOZO, "", AnimalType.KUTYA, "Keverék", 4, AnimalGender.KAN, null, AnimalStatus.OROKBEFOGADHATO, new List<HealthRecord>()));
         }
 
         [Theory]

@@ -36,7 +36,7 @@ namespace Allatmenhely.Logic.Logic
             return FindAnimalById(id).Animaltype;
         }
 
-        public Animal CreateAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime arrivalDate, AnimalStatus status, List<HealthRecord> healthRecords)
+        public Animal CreateAnimal(Role currentRole, string name, AnimalType animalType, string breed, int age, AnimalGender animalGender, DateTime? arrivalDate, AnimalStatus status, List<HealthRecord> healthRecords)
         {
             RequireCaregiver(currentRole);
             if (string.IsNullOrWhiteSpace(name))
@@ -47,15 +47,19 @@ namespace Allatmenhely.Logic.Logic
             {
                 throw new ArgumentException("Animal age cannot be negative.");
             }
-            if (arrivalDate > DateTime.Now)
-            {
-                throw new ArgumentException("Arrival date cannot be in the future.");
-            }
             if (string.IsNullOrWhiteSpace(breed))
             {
                 throw new ArgumentNullException("Breed cannot be empty.");
             }
-            Animal animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate, status, healthRecords);
+            if (arrivalDate.HasValue && arrivalDate.Value > DateTime.Now)
+            {
+                throw new ArgumentException("Arrival date cannot be in the future.");
+            }
+            Animal animal = new Animal(_data.NextAnimalId(), name, animalType, breed, age, animalGender, arrivalDate.HasValue ? arrivalDate.Value : DateTime.Now, status, healthRecords);
+            if (status == AnimalStatus.OROKBEFOGADOTT)
+            {
+                animal.AdoptionDate = DateTime.Now;
+            }
             _data.AddAnimal(animal);
             return animal;
         }
@@ -90,7 +94,7 @@ namespace Allatmenhely.Logic.Logic
             return query.ToList();
         }
 
-        public void UpdateAnimal(Role currentRole, int id, string? newName = null, string? newBreed = null, int? newAge = null, AnimalGender? newGender = null, AnimalStatus? newStatus = null)
+        public void UpdateAnimal(Role currentRole, int id, string? newName = null, AnimalType? newType = null, string? newBreed = null, int? newAge = null, AnimalGender? newGender = null, AnimalStatus? newStatus = null)
         {
             RequireCaregiver(currentRole);
             Animal animal = FindAnimalById(id);
@@ -117,6 +121,10 @@ namespace Allatmenhely.Logic.Logic
             if (newStatus.HasValue)
             {
                 animal.Status = newStatus.Value;
+            }
+            if (newType.HasValue)
+            {
+                animal.Animaltype = newType.Value;
             }
         }
 

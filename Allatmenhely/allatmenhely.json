@@ -3,54 +3,54 @@
         {
             "id": 0,
             "name": "Északi szektor",
-            "isActive": true
+            "active": true
         },
         {
             "id": 1,
             "name": "Déli szektor",
-            "isActive": true
+            "active": true
         },
         {
             "id": 2,
             "name": "Macskaház",
-            "isActive": true
+            "active": true
         }
     ],
     "kennels": [
         {
             "id": 100,
             "sectorId": 0,
-            "animaltype": "KUTYA",
+            "animalType": "kutya",
             "capacity": 3,
-            "isActive": true
+            "active": true
         },
         {
             "id": 101,
             "sectorId": 0,
-            "animaltype": "KUTYA",
+            "animalType": "kutya",
             "capacity": 2,
-            "isActive": true
+            "active": true
         },
         {
             "id": 200,
             "sectorId": 1,
-            "animaltype": "KUTYA",
+            "animalType": "kutya",
             "capacity": 4,
-            "isActive": true
+            "active": true
         },
         {
             "id": 300,
             "sectorId": 2,
-            "animaltype": "MACSKA",
+            "animalType": "macska",
             "capacity": 4,
-            "isActive": true
+            "active": true
         },
         {
             "id": 301,
             "sectorId": 2,
-            "animaltype": "MACSKA",
+            "animalType": "macska",
             "capacity": 3,
-            "isActive": false
+            "active": false
         }
     ],
     "caretakers": [
@@ -71,68 +71,68 @@
         {
             "id": 0,
             "name": "Bodza",
-            "animaltype": "KUTYA",
+            "species": "kutya",
             "breed": "keverék",
             "age": 4,
-            "gender": "NOSTENY",
-            "arrivalDate": "2026-03-12",
-            "status": "OROKBEFOGADHATO",
+            "gender": "nőstény",
+            "intakeDate": "2026-03-12",
+            "status": "örökbefogadható",
             "kennelId": 101
         },
         {
             "id": 1,
             "name": "Morzsi",
-            "animaltype": "KUTYA",
+            "species": "kutya",
             "breed": "labrador keverék",
             "age": 7,
-            "gender": "KAN",
-            "arrivalDate": "2026-04-02",
-            "status": "KARANTENBAN",
+            "gender": "kan",
+            "intakeDate": "2026-04-02",
+            "status": "karanténban/kezelés alatt",
             "kennelId": 101
         },
         {
             "id": 2,
             "name": "Zsömle",
-            "animaltype": "KUTYA",
+            "species": "kutya",
             "breed": "vizsla keverék",
             "age": 2,
-            "gender": "KAN",
-            "arrivalDate": "2026-05-18",
-            "status": "PROBAIDON",
+            "gender": "kan",
+            "intakeDate": "2026-05-18",
+            "status": "próbaidőn",
             "kennelId": null
         },
         {
             "id": 3,
             "name": "Cirmi",
-            "animaltype": "MACSKA",
+            "species": "macska",
             "breed": "házi rövidszőrű",
             "age": 5,
-            "gender": "NOSTENY",
-            "arrivalDate": "2025-11-21",
-            "status": "OROKBEFOGADOTT",
+            "gender": "nőstény",
+            "intakeDate": "2025-11-21",
+            "status": "örökbe fogadott",
             "kennelId": null,
             "adoptionDate": "2026-01-15"
         },
         {
             "id": 4,
             "name": "Pötyi",
-            "animaltype": "MACSKA",
+            "species": "macska",
             "breed": "házi rövidszőrű",
             "age": 1,
-            "gender": "NOSTENY",
-            "arrivalDate": "2026-06-09",
-            "status": "OROKBEFOGADHATO",
+            "gender": "nőstény",
+            "intakeDate": "2026-06-09",
+            "status": "örökbefogadható",
             "kennelId": 300
         },
         {
             "id": 5,
             "name": "Füge",
-            "animaltype": "MACSKA",
+            "species": "macska",
             "breed": "cirmos",
             "age": 3,
-            "gender": "KAN",
-            "arrivalDate": "2026-07-01",
-            "status": "OROKBEFOGADHATO",
+            "gender": "kan",
+            "intakeDate": "2026-07-01",
+            "status": "örökbefogadható",
             "kennelId": 300
         }
     ],
@@ -179,34 +179,34 @@
             "phone": "+36 70 345 6789"
         }
     ],
-    "adoptionApplications": [
+    "applications": [
         {
             "id": 0,
             "animalId": 0,
             "adopterId": 0,
             "applicationDate": "2026-08-02",
-            "status": "ELUTASITOTT"
+            "status": "elutasított"
         },
         {
             "id": 1,
             "animalId": 0,
             "adopterId": 1,
             "applicationDate": "2026-08-04",
-            "status": "ELBIRALAS_ALATT"
+            "status": "elbírálás alatt"
         },
         {
             "id": 2,
             "animalId": 2,
             "adopterId": 2,
             "applicationDate": "2026-08-11",
-            "status": "PROBAIDOS"
+            "status": "próbaidős"
         },
         {
             "id": 3,
             "animalId": 3,
             "adopterId": 0,
             "applicationDate": "2025-12-20",
-            "status": "ELFOGADOTT"
+            "status": "elfogadott"
         }
     ],
     "admins": [

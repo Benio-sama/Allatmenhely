@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Allatmenhely.Model.Classes;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 
 namespace Allatmenhely.Model.Classes
@@ -11,6 +12,7 @@ namespace Allatmenhely.Model.Classes
         public List<Animal> animals { get; set; } = new List<Animal>();
         public List<Sector> sectors { get; set; } = new List<Sector>();
         public List<Kennel> kennels { get; set; } = new List<Kennel>();
+        [JsonPropertyName("applications")]
         public List<AdoptionApplication> adoptionApplications { get; set; } = new List<AdoptionApplication>();
         public List<Adopter> adopters { get; set; } = new List<Adopter>();
         public List<HealthRecord> healthRecords { get; set; } = new List<HealthRecord>();

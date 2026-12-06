@@ -20,7 +20,6 @@ namespace Allatmenhely.Context
         public AdoptionApplicationService AdoptionApplicationService { get; }
         public CaretakerService CaretakerService { get; }
         public StatisticsService StatisticsService { get; }
-
         public AdminService AdminService { get; } 
 
         public Role CurrentRole { get; set; }
@@ -38,6 +37,7 @@ namespace Allatmenhely.Context
             AdoptionApplicationService = new AdoptionApplicationService(Data, PersonService, AnimalService, AdopterService, KennelService);
             CaretakerService = new CaretakerService(Data);
             StatisticsService = new StatisticsService(Data);
+            AdminService = new AdminService(Data);
         }
 
     }
