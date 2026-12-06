@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Allatmenhely.Model.Classes
 {
@@ -21,6 +22,7 @@ namespace Allatmenhely.Model.Classes
 
         public int Id { get => id; set => id = value; }
         public string Name { get => name; set => name = value; }
+        [JsonPropertyName("active")]
         public bool IsActive { get => isActive; set => isActive = value; }
         public List<Kennel> Kennels { get => kennels; set => kennels = value; }
 

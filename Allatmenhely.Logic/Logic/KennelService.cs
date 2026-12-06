@@ -50,6 +50,18 @@ namespace Allatmenhely.Logic.Logic
             kennel.Capacity = newCapacity;
         }
 
+        public List<Kennel> GetActiveKennels(Role currentRole)
+        {
+            RequireAdministrator(currentRole);
+            return _data.kennels.Where(k => k.IsActive).ToList();
+        }
+
+        public List<Kennel> GetInactiveKennels(Role currentRole)
+        {
+            RequireAdministrator(currentRole);
+            return _data.kennels.Where(k => !k.IsActive).ToList();
+        }
+
         public void DeactivateKennel(Role currentRole, int kennelId)
         {
             RequireAdministrator(currentRole);
@@ -78,7 +90,12 @@ namespace Allatmenhely.Logic.Logic
 
         public Kennel FindKennelById(int kennelId)
         {
-            return _data.kennels.FirstOrDefault(k => k.Id == kennelId) ?? throw new ArgumentNullException($"Kennel with ID {kennelId} not found");
+            Kennel kennel = _data.kennels.FirstOrDefault(k => k.Id == kennelId);
+            if (kennel == null)
+            {
+                throw new InvalidOperationException($"Kennel with ID {kennelId} not found");
+            }
+            return kennel;
         }
 
         public void AddAnimalToKennel(Role currentRole, int kennelId, Animal animal)
@@ -119,13 +136,13 @@ namespace Allatmenhely.Logic.Logic
 
         public List<Kennel> GetAllKennels(Role currentRole)
         {
-            RequireCaregiver(currentRole);
+            RequireAdministratorOrCaregiver(currentRole);
             return _data.kennels;
         }
 
         public List<Kennel> GetAllAvailableKennels(Role currentRole, AnimalType animalType)
         {
-            RequireCaregiver(currentRole);
+            RequireAdministratorOrCaregiver(currentRole);
             return _data.kennels.Where(k => k.IsActive && k.Animals.Count < k.Capacity && k.Animaltype == animalType).ToList();
         }
 
@@ -142,6 +159,14 @@ namespace Allatmenhely.Logic.Logic
             if (!_personService.IsAdmin(currentRole))
             {
                 throw new UnauthorizedAccessException("To use this, you need to be an ADMIN!");
+            }
+        }
+
+        private void RequireAdministratorOrCaregiver(Role currentRole)
+        {
+            if (!_personService.IsAdmin(currentRole) && !_personService.IsCareGiver(currentRole))
+            {
+                throw new UnauthorizedAccessException("To use this, you need to be an ADMIN or GONDOZO!");
             }
         }
     }

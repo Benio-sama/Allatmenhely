@@ -51,6 +51,12 @@ namespace Allatmenhely.Logic.Logic
             return _data.adoptionApplications;
         }
 
+        public List<AdoptionApplication> GetAllActiveAdoptionApplications(Role currentRole)
+        {
+            RequireCaregiver(currentRole);
+            return _data.adoptionApplications.FindAll(app => app.Status != ApplicationStatus.ELUTASITOTT && app.Status != ApplicationStatus.ELFOGADOTT);
+        }
+
         public AdoptionApplication FindAdoptionApplicationById(Role currentRole, int applicationId)
         {
             RequireCaregiver(currentRole);

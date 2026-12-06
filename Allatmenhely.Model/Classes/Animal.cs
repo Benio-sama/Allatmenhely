@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Allatmenhely.Model.Classes
 {
@@ -40,8 +41,10 @@ namespace Allatmenhely.Model.Classes
         public string Name { get => name; set => name = value; }
         public string Breed { get => breed; set => breed = value; }
         public int Age { get => age; set => age = value; }
+        [JsonPropertyName("intakeDate")]
         public DateTime ArrivalDate { get => arrivalDate; set => arrivalDate = value; }
         public DateTime? AdoptionDate { get => adoptionDate; set => adoptionDate = value; }
+        [JsonPropertyName("species")]
         public AnimalType Animaltype { get => animaltype; set => animaltype = value; }
         public AnimalGender Gender { get => gender; set => gender = value; }
         public int? KennelId { get => kennelId; set => kennelId = value; }  
