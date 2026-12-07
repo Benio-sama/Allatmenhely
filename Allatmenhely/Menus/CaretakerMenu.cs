@@ -167,8 +167,8 @@ namespace Allatmenhely.Menus
             var animal = _context.AnimalService.FindAnimalById(animalId);
             string type = ConsoleHelper.ReadNonEmptyString("Beavatkozás / vizsgálat leírása: ");
             DateTime date = ConsoleHelper.ReadDate("Dátum (pl. 2026-12-04): ");
-            string vetName = ConsoleHelper.ReadNonEmptyString("Állatorvos neve: ");
-            _context.HealthRecordService.CreateHealthRecord(_context.CurrentRole, animalId, type, date, vetName);
+            string performedBy = ConsoleHelper.ReadNonEmptyString("Állatorvos neve: ");
+            _context.HealthRecordService.CreateHealthRecord(_context.CurrentRole, animalId, type, date, performedBy);
             Console.WriteLine("Egészségügyi bejegyzés sikeresen rögzítve!");
         }
 
